@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+.idea/
+address.csv
+address.xml
