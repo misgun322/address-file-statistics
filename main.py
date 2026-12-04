@@ -16,8 +16,16 @@ def read_stats(filename):
 
     start = perf_counter()
     archive_path = Path(__file__).with_name("address-data.zip")
-    with ZipFile(archive_path) as archive:
-        stats = AddressStats(parser.read(ZipPath(archive, filename)))
+    try:
+        archive = ZipFile(archive_path)
+    except FileNotFoundError as error:
+        raise ValueError("Положите address-data.zip рядом с main.py.") from error
+
+    with archive:
+        address_path = ZipPath(archive, filename)
+        if not address_path.is_file():
+            raise ValueError(f"В архиве address-data.zip нет файла {filename}.")
+        stats = AddressStats(parser.read(address_path))
     return stats, perf_counter() - start
 
 
